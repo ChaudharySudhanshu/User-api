@@ -39,6 +39,9 @@ func parseDOB(dobStr string) (time.Time, error) {
 	if err != nil {
 		return time.Time{}, fmt.Errorf("%w: %v", ErrInvalidDOB, err)
 	}
+	if dob.After(time.now()){
+		return time.Time{},errors.New("date of birth cannot be in the future ")
+	}
 	return dob, nil
 }
 
